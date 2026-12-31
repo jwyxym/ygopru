@@ -1,6 +1,6 @@
 [package]
 name = "ygopro"
-version = "0.1.10"
+version = "0.2.1"
 edition.workspace = true
 license-file.workspace = true
 repository.workspace = true
@@ -19,7 +19,7 @@ name = "ygopro"
 path = "src/main.rs"
 
 [dependencies]
-binrw = "0.13"
+binrw = "0.15"
 futures = "0.3"
 tokio = { version = "1", features = ["full"] }
 tokio-util = { version = "0.7", features = ["codec"] }
@@ -38,10 +38,11 @@ linkme = "0.3"
 walkdir = "2.5.0"
 glob = "0.3"
 slab = "0.4"
+mlua = { version = "0.12", default-features = false, features = ["send"] }
 zip = { version = "4", optional = true }
 
 ygopro-data.workspace = true
-ygopro-core-wrapper.workspace = true
+ygopro-core-wrapper = { workspace = true, features = ["lua54"] }
 ygopro-handler.workspace = true
 ygopro-derive.workspace = true
 
@@ -50,14 +51,16 @@ semver = "1"
 toml = "0.9"
 
 [features]
-default = ["zip", "card", "forge"]
+default = ["zip", "card", "forge", "official", "hashbrown"]
 zip = ["dep:zip"]
 card = [
-    "ygopro-core-wrapper/card",
     "ygopro-data/card",
 ]
+official = ["ygopro-core-wrapper/official"]
 koishi = ["ygopro-core-wrapper/koishi"]
+custom = ["ygopro-core-wrapper/custom"]
 forge = ["ygopro-data/forge"]
+hashbrown = ["ygopro-data/hashbrown"]
 
 [package.metadata]
 ygopro-version = "1.36.2"

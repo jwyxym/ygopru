@@ -659,7 +659,7 @@ fn on_client_join_final(join: &mut ygopro::ClientJoin) {
 #[register_to(YGOPRO_HANDLERS_EX as HandlerEx)]
 fn on_generate_replay(duel: &mut Duel, states: &mut anymap3::Map<dyn std::any::Any + Send>) {
     let Some(replay) = duel.create_replay() else { return };
-    states.insert(stoc::Replay { replay: Box::new(replay) });
+    states.insert(stoc::Replay { replay });
 }
 
 #[handler(ygopro::GenerateReplay, priority = 255)]
@@ -707,6 +707,7 @@ fn on_recreate_duel(duel: &mut Duel) {
     duel.stage = DuelStage::Siding;
     duel.sender.send(stoc::ChangeSide.into(), SendTarget::AllPlayer);
     duel.sender.send(stoc::WaitingSide.into(), SendTarget::AllObserver);
-    duel.core = ygopro_core_wrapper::Duel::new(duel.configuration.seed(duel.duel_count));
+    let seed = duel.configuration.seed(duel.duel_count);
+    duel.core = new_core_duel(&duel.configuration, seed);
     duel.client_responses.clear();
 }

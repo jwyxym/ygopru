@@ -2,7 +2,7 @@
     <h1>ygopru</h1>
     <p>
         <img alt="Rust" src="https://img.shields.io/badge/rustc-1.96.0-blue?logo=rust&logoColor=white">
-        <img alt="Lua" src="https://img.shields.io/badge/lua-5.5.1-purple?logo=lua&logoColor=white">
+        <img alt="Lua" src="https://img.shields.io/badge/lua-5.4.8-purple?logo=lua&logoColor=white">
     </p>
     <p><a href="README.md">English</a> · <a href="README.zh.md">中文</a></p>
 </div>
@@ -67,7 +67,9 @@ Before start, please make sure following files are put in current directory:
 - `cards.cdb`, you can find one from [ygopro-database](https://github.com/mycard/ygopro-database).
 - `script` folder, you can download from [ygopro-scripts](https://github.com/Fluorohydride/ygopro-scripts)
 - `lflist.conf`. This file can be skipped if you don't need a ban/limit list.
-- `system.conf` and `strings.conf` are not needed.
+- `system.conf`, optional, and where the plugins read their configuration values from; the entries available are
+  listed in [`variables.md`](variables.md).
+- `strings.conf` is not needed.
 
 Run with no arguments for a one-shot server on a random port:
 
@@ -123,7 +125,7 @@ let mut duel_host = DuelHost::new(HostInfo::default(), configuration);
 ygopro::cli::start_local_server(7911, duel_host).await;
 ```
 
-If you need a multiple-game (always-on) server, check the `srvpru` project instead. (It's a work in progress.)
+If you need a multiple-game (always-on) server, check the [srvpru](https://github.com/iamIpanda/srvpru) project instead. 
 
 You can also replace the `ygopro` binary file under `srvpro`.
 

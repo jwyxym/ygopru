@@ -4,13 +4,13 @@
 //! `gm` messages the client does and keeps the board queryable without any rendering.
 //! UI-only state (animations, selection panels, view-dependent flags) is dropped.
 
-use std::collections::HashMap;
-use std::collections::HashSet;
 use std::ops::AddAssign;
 
 use slotmap::SlotMap;
 use slotmap::new_key_type;
 
+use crate::HashMap;
+use crate::HashSet;
 use crate::constants::*;
 use crate::data::CardPosition;
 use crate::data::InfoLocation;
@@ -1334,7 +1334,7 @@ mod tests {
 
     fn start(deck: u16, extra: u16) -> gm::Message {
         gm::Message::Start(gm::Start {
-            player_type: 0,
+            player_type: gm::PlayerType::new(),
             rule: MasterRule::MasterRule2020,
             player1_lp: 8000,
             player2_lp: 8000,
