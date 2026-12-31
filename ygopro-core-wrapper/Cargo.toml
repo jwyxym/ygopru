@@ -1,6 +1,6 @@
 [package]
 name = "ygopro-core-wrapper"
-version = "0.2.1"
+version = "0.2.2"
 edition.workspace = true
 license-file.workspace = true
 repository.workspace = true
